@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #f0ede8;
+      --bg2: #ece8e2;
+      --surface: #faf8f5;
+      --surface2: #f5f1ec;
+      --border: #e2ddd6;
+      --text: #2c2825;
+      --muted: #8c8078;
+      --hint: #b8b0a8;
+      --blue: #4a7fa5;
+      --blue-bg: #eef4f9;
+      --green: #5a9678;
+      --green-bg: #eef6f1;
+      --amber: #c48a3f;
+      --amber-bg: #fdf5e8;
+      --red: #b85c5c;
+      --red-bg: #fdf0f0;
+      --purple: #7e6ea8;
+      --purple-bg: #f3f0f9;
+      --teal: #4a9090;
+      --teal-bg: #eef6f6;
+      --lavender: #9b8ec4;
+      --lavender-bg: #f4f1fb;
+      --radius: 16px;
+      --radius-sm: 10px;
+      --shadow: 0 2px 12px rgba(80,60,40,0.06);
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 2.2rem;
+      font-size: 15px;
+      background-image:
+        radial-gradient(circle at 15% 20%, rgba(155,142,196,0.10) 0%, transparent 55%),
+        radial-gradient(circle at 85% 80%, rgba(90,150,120,0.08) 0%, transparent 55%),
+        radial-gradient(circle at 50% 50%, rgba(196,138,63,0.04) 0%, transparent 70%);
+    }
+
+    .dashboard {
+      max-width: 960px;
+      margin: 0 auto;
+      animation: fadeUp 0.55s ease both;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 2.2rem;
+    }
+
+    .greeting {
+      font-family: 'Lora', serif;
+      font-size: 26px;
+      font-weight: 500;
+      color: var(--text);
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+    }
+
+    .greeting .name {
+      color: var(--lavender);
+      font-style: italic;
+      font-weight: 600;
+    }
+
+    .greeting .wave {
+      display: inline-block;
+      animation: wave 2.2s ease-in-out infinite;
+      transform-origin: 70% 70%;
+      margin-left: 4px;
+    }
+
+    @keyframes wave {
+      0%, 100% { transform: rotate(0deg); }
+      20%       { transform: rotate(20deg); }
+      40%       { transform: rotate(-8deg); }
+      60%       { transform: rotate(16deg); }
+      80%       { transform: rotate(-4deg); }
+    }
+
+    .header-sub {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 6px;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 400;
+      letter-spacing: 0.01em;
+    }
+
+    .date-badge {
+      font-family: 'DM Mono', monospace;
+      font-size: 12px;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 7px 16px;
+      box-shadow: var(--shadow);
+      letter-spacing: 0.02em;
+    }
+
+    /* Stats */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 1.5rem;
+    }
+
+    .stat {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.2rem 1.3rem;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .stat:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(80,60,40,0.1);
+    }
+
+    .stat-label {
+      font-size: 10.5px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    .stat-value { font-size: 28px; font-weight: 600; color: var(--text); line-height: 1; font-family: 'Lora', serif; }
+    .stat-sub { font-size: 12px; color: var(--hint); margin-top: 5px; }
+    .stat-up { color: var(--green); font-weight: 500; }
+
+    /* Grid */
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.4rem;
+      box-shadow: var(--shadow);
+    }
+
+    .card-title {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--hint);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 1.15rem;
+    }
+
+    /* Courses */
+    .course-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+      transition: background 0.15s;
+    }
+    .course-row:last-child { border-bottom: none; }
+    .course-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+    .course-name { flex: 1; font-size: 14px; color: var(--text); }
+    .course-grade {
+      font-family: 'DM Mono', monospace;
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 3px 10px;
+      border-radius: 8px;
+      letter-spacing: 0.02em;
+    }
+
+    /* Tasks */
+    .task-row { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 14px; }
+    .task-row:last-child { margin-bottom: 0; }
+
+    .checkbox {
+      width: 18px; height: 18px;
+      border: 1.5px solid var(--border);
+      border-radius: 6px;
+      cursor: pointer;
+      flex-shrink: 0;
+      margin-top: 1px;
+      display: flex; align-items: center; justify-content: center;
+      transition: background 0.18s, border-color 0.18s, transform 0.15s;
+    }
+    .checkbox:hover { transform: scale(1.12); border-color: var(--green); }
+    .checkbox.checked { background: var(--green); border-color: var(--green); }
+    .checkbox.checked::after {
+      content: '';
+      display: block;
+      width: 9px; height: 5px;
+      border-left: 2px solid #fff;
+      border-bottom: 2px solid #fff;
+      transform: rotate(-45deg) translateY(-1px);
+    }
+
+    .task-info { flex: 1; }
+    .task-name { font-size: 14px; color: var(--text); line-height: 1.4; }
+    .task-name.done { color: var(--hint); text-decoration: line-through; }
+    .task-due { font-size: 11px; color: var(--hint); margin-top: 2px; }
+    .task-urgent { color: var(--red); font-weight: 500; }
+
+    /* Schedule */
+    .sched-row { display: flex; gap: 12px; margin-bottom: 15px; }
+    .sched-row:last-child { margin-bottom: 0; }
+    .sched-time { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--muted); width: 42px; text-align: right; padding-top: 3px; flex-shrink: 0; }
+    .sched-line { width: 3px; border-radius: 3px; min-height: 38px; flex-shrink: 0; opacity: 0.7; }
+    .sched-body { flex: 1; }
+    .sched-subject { font-size: 14px; font-weight: 500; color: var(--text); }
+    .sched-room { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+    /* Progress bars */
+    .prog-row { margin-bottom: 14px; }
+    .prog-row:last-child { margin-bottom: 0; }
+    .prog-header { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); margin-bottom: 7px; }
+    .prog-header strong { color: var(--text); font-weight: 500; }
+    .prog-bg { background: var(--bg2); border-radius: 6px; height: 7px; overflow: hidden; }
+    .prog-fill { height: 100%; border-radius: 6px; transition: width 0.8s cubic-bezier(.25,.8,.25,1); opacity: 0.85; }
+
+    /* Responsive */
+    @media (max-width: 640px) {
+      body { padding: 1rem; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+<div class="dashboard">
+
+  <!-- Header -->
+  <div class="header">
+    <div>
+      <div class="greeting">Good morning, <span class="name">Vinayak</span> <span class="wave">👋</span></div>
+      <div class="header-sub">Spring Semester 2026 · Week 11</div>
+    </div>
+    <div class="date-badge">Mon, Apr 20 2026</div>
+  </div>
+
+  <!-- Stats -->
+  <div class="stats">
+    <div class="stat">
+      <div class="stat-label">GPA</div>
+      <div class="stat-value">3.4</div>
+      <div class="stat-sub stat-up">+0.1 this semester</div>
+    </div>
+    <div class="stat">
+      <div class="stat-label">Courses</div>
+      <div class="stat-value">5</div>
+      <div class="stat-sub">16 credit hours</div>
+    </div>
+    <div class="stat">
+      <div class="stat-label">Due This Week</div>
+      <div class="stat-value">3</div>
+      <div class="stat-sub">assignments</div>
+    </div>
+    <div class="stat">
+      <div class="stat-label">Attendance</div>
+      <div class="stat-value">86%</div>
+      <div class="stat-sub">this semester</div>
+    </div>
+  </div>
+
+  <!-- Row 1 -->
+  <div class="grid-2">
+    <!-- Courses -->
+    <div class="card">
+      <div class="card-title">Courses &amp; Grades</div>
+      <div class="course-row">
+        <div class="course-dot" style="background:var(--blue);"></div>
+        <span class="course-name">Data Structures</span>
+        <span class="course-grade" style="background:var(--blue-bg); color:var(--blue);">B+</span>
+      </div>
+      <div class="course-row">
+        <div class="course-dot" style="background:var(--green);"></div>
+        <span class="course-name">Linear Algebra</span>
+        <span class="course-grade" style="background:var(--green-bg); color:var(--green);">B</span>
+      </div>
+      <div class="course-row">
+        <div class="course-dot" style="background:var(--purple);"></div>
+        <span class="course-name">Physics II</span>
+        <span class="course-grade" style="background:var(--purple-bg); color:var(--purple);">B−</span>
+      </div>
+      <div class="course-row">
+        <div class="course-dot" style="background:var(--amber);"></div>
+        <span class="course-name">Technical Writing</span>
+        <span class="course-grade" style="background:var(--amber-bg); color:var(--amber);">A−</span>
+      </div>
+      <div class="course-row">
+        <div class="course-dot" style="background:var(--red);"></div>
+        <span class="course-name">Calculus III</span>
+        <span class="course-grade" style="background:var(--red-bg); color:var(--red);">C+</span>
+      </div>
+    </div>
+
+    <!-- Tasks -->
+    <div class="card">
+      <div class="card-title">Upcoming Tasks</div>
+      <div class="task-row">
+        <div class="checkbox" onclick="toggle(this)"></div>
+        <div class="task-info">
+          <div class="task-name">Data Structures — Lab 4</div>
+          <div class="task-due task-urgent">Due tomorrow</div>
+        </div>
+      </div>
+      <div class="task-row">
+        <div class="checkbox" onclick="toggle(this)"></div>
+        <div class="task-info">
+          <div class="task-name">Physics — Problem Set 6</div>
+          <div class="task-due">Due Wed, Apr 22</div>
+        </div>
+      </div>
+      <div class="task-row">
+        <div class="checkbox checked" onclick="toggle(this)"></div>
+        <div class="task-info">
+          <div class="task-name done">Linear Algebra quiz prep</div>
+          <div class="task-due">Completed</div>
+        </div>
+      </div>
+      <div class="task-row">
+        <div class="checkbox" onclick="toggle(this)"></div>
+        <div class="task-info">
+          <div class="task-name">Technical Writing — Draft 2</div>
+          <div class="task-due">Due Fri, Apr 24</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Row 2 -->
+  <div class="grid-2">
+    <!-- Schedule -->
+    <div class="card">
+      <div class="card-title">Today's Schedule</div>
+      <div class="sched-row">
+        <div class="sched-time">9:00</div>
+        <div class="sched-line" style="background:var(--blue);"></div>
+        <div class="sched-body">
+          <div class="sched-subject">Data Structures</div>
+          <div class="sched-room">Room 204 · CSE Building</div>
+        </div>
+      </div>
+      <div class="sched-row">
+        <div class="sched-time">11:00</div>
+        <div class="sched-line" style="background:var(--purple);"></div>
+        <div class="sched-body">
+          <div class="sched-subject">Physics II</div>
+          <div class="sched-room">Room 101 · Science Hall</div>
+        </div>
+      </div>
+      <div class="sched-row">
+        <div class="sched-time">2:00</div>
+        <div class="sched-line" style="background:var(--green);"></div>
+        <div class="sched-body">
+          <div class="sched-subject">Linear Algebra</div>
+          <div class="sched-room">Room 312 · Math Block</div>
+        </div>
+      </div>
+      <div class="sched-row">
+        <div class="sched-time">4:00</div>
+        <div class="sched-line" style="background:var(--hint);"></div>
+        <div class="sched-body">
+          <div class="sched-subject">Office Hours</div>
+          <div class="sched-room">Prof. Chen · Zoom</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Progress -->
+    <div class="card">
+      <div class="card-title">Semester Progress</div>
+      <div class="prog-row">
+        <div class="prog-header"><span>Data Structures</span><strong>72%</strong></div>
+        <div class="prog-bg"><div class="prog-fill" style="width:72%; background:var(--blue);"></div></div>
+      </div>
+      <div class="prog-row">
+        <div class="prog-header"><span>Linear Algebra</span><strong>68%</strong></div>
+        <div class="prog-bg"><div class="prog-fill" style="width:68%; background:var(--green);"></div></div>
+      </div>
+      <div class="prog-row">
+        <div class="prog-header"><span>Physics II</span><strong>61%</strong></div>
+        <div class="prog-bg"><div class="prog-fill" style="width:61%; background:var(--purple);"></div></div>
+      </div>
+      <div class="prog-row">
+        <div class="prog-header"><span>Technical Writing</span><strong>79%</strong></div>
+        <div class="prog-bg"><div class="prog-fill" style="width:79%; background:var(--amber);"></div></div>
+      </div>
+      <div class="prog-row">
+        <div class="prog-header"><span>Calculus III</span><strong>53%</strong></div>
+        <div class="prog-bg"><div class="prog-fill" style="width:53%; background:var(--red);"></div></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  function toggle(el) {
+    el.classList.toggle('checked');
+    const nameEl = el.nextElementSibling.querySelector('.task-name');
+    nameEl.classList.toggle('done');
+  }
+</script>
+</body>
+</html>
